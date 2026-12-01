@@ -9,6 +9,10 @@ import { colorFor } from '../../lib/colors';
 
 const MIN_N = 2;
 const MAX_N = 30;
+const updates = [
+  { date: '2026-12-02', items: ['첫 화면에서 업데이트 날짜와 내역을 볼 수 있어요.', '인원 수에 소수를 입력하면 정수로 표시돼요.', '앱에 쓰는 라이브러리에 보안 패치를 적용했어요.'] },
+  { date: '2026-04-19', items: ['2~30명이 함께하는 교실용 사다리 뽑기를 만들었어요.'] },
+];
 
 export default function InputScreen({ onStart }) {
   const [n, setN] = useState(6);
@@ -16,7 +20,7 @@ export default function InputScreen({ onStart }) {
   const [results, setResults] = useState(() => Array(30).fill(''));
 
   const handleN = (value) => {
-    const nv = Math.max(MIN_N, Math.min(MAX_N, Number(value) || MIN_N));
+    const nv = Math.max(MIN_N, Math.min(MAX_N, Math.trunc(Number(value)) || MIN_N));
     setN(nv);
   };
 
@@ -53,6 +57,21 @@ export default function InputScreen({ onStart }) {
         <p className="text-sm text-pixel-dark opacity-80">
           교실용 픽셀 사다리 뽑기 · 2~30명
         </p>
+        <details className="mt-2 w-fit max-w-full text-sm text-pixel-dark">
+          <summary className="cursor-pointer py-2 font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-pixel-dark">
+            업데이트 내역 · <time dateTime={updates[0].date}>{updates[0].date}</time>
+          </summary>
+          <ol className="space-y-3 border-t border-pixel-dark/20 pt-2">
+            {updates.map(({ date, items }, index) => (
+              <li key={date}>
+                {index > 0 && <time className="font-bold" dateTime={date}>{date}</time>}
+                <ul className="ml-4 list-disc space-y-1">
+                  {items.map(item => <li key={item}>{item}</li>)}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </details>
       </PixelBox>
 
       <PixelBox>
